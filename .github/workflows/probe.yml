@@ -1,0 +1,60 @@
+name: site-probe
+run-name: "site-probe (${{ github.event_name }})"
+
+# One-time test: fetch every candidate site once from a GitHub-hosted runner, the same kind of IP the
+# production scraper uses, and keep the raw responses. Run it from the Actions tab ("Run workflow").
+# It needs no secrets, has a read-only token, and the downloaded files are public web pages only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests==2.34.2
+
+      - name: Show the runner's public IP
+        run: curl -s -m 15 https://api.ipify.org || echo "(could not read the IP)"
+
+      - name: Run the probe
+        run: python site_probe.py --out probe_output --delay 3
+        env:
+          PYTHONUNBUFFERED: "1"
+
+      - name: Summary table
+        if: always()
+        run: |
+          python - <<'PY'
+          import csv, glob, os
+          files = sorted(glob.glob("probe_output/*/summary.csv"))
+          if not files:
+              raise SystemExit("no summary.csv found")
+          lines = ["| site | label | production fetch | looks like | status | bytes | embedded | chapter links |",
+                   "|---|---|---|---|---|---|---|---|"]
+          for r in csv.DictReader(open(files[-1], encoding="utf-8")):
+              lines.append("| {site} | {label} | {prod_outcome} | {verdict} | {status} | {bytes} | {embedded_data} | {chapter_like_links} |".format(**r))
+          text = "\n".join(lines)
+          print(text)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write(text + "\n")
+          PY
+
+      - name: Upload the raw responses
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: probe_output
+          path: probe_output/
+          retention-days: 7
+          if-no-files-found: error
