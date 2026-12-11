@@ -50,28 +50,10 @@ CHUNK_BYTES = 64 * 1024
 # -----------------------------------------------------------------------------
 
 # label -> url. None means "not available / not accessible" and is skipped.
+# Sites marked "deferred" are skipped unless you pass --include-deferred.
+# kmanga was dropped (not being implemented), so it is not listed any more.
 SITES = [
-    {"name": "mangadex", "deferred": True, "urls": {"home": "https://mangadex.org/"}},
-    {
-        "name": "mangafire",
-        "urls": {
-            "home": "https://mangafire.to/",
-            "novel": "https://mangafire.to/title/097v7-the-misfit-of-the-martial-world",
-            "chapter": "https://mangafire.to/title/097v7-the-misfit-of-the-martial-world/chapter/50vkq0o",
-        },
-    },
-    {
-        "name": "comix_li",
-        "urls": {"home": "https://comix.li/", "novel": "https://comix.li/title/emrmx-lookism"},
-    },
-    {
-        "name": "comix_st",
-        "urls": {"home": "https://comix.st/", "novel": "https://comix.st/title/emrmx-lookism"},
-    },
-    {
-        "name": "comix_ws",
-        "urls": {"home": "https://comix.ws/", "novel": "https://comix.ws/title/emrmx-lookism"},
-    },
+    # ---- chosen sites -------------------------------------------------------
     {
         "name": "flamecomics",
         "urls": {
@@ -81,11 +63,15 @@ SITES = [
         },
     },
     {
-        "name": "manhuaplus_com",
+        "name": "comix_li",
         "urls": {
-            "home": "https://manhuaplus.com/",
-            "novel": "https://manhuaplus.com/manga/i-am-the-fated-villain/",
-            "chapter": "https://manhuaplus.com/manga/i-am-the-fated-villain/chapter-128/",
+            "home": "https://comix.li/",
+            "novel": "https://comix.li/title/emrmx-lookism",
+            # to-check: do later pages embed their own list, and what is the New tab?
+            "page2": "https://comix.li/?page=2",
+            "page3": "https://comix.li/?page=3",
+            "tab_new": "https://comix.li/?tab=New",
+            "tab_new_page2": "https://comix.li/?tab=New&page=2",
         },
     },
     {
@@ -97,29 +83,60 @@ SITES = [
         },
     },
     {
-        "name": "mangaplus",
-        "urls": {
-            "home": "https://mangaplus.shueisha.co.jp/updates",
-            "novel": "https://mangaplus.shueisha.co.jp/titles/100686",
-            "chapter": "https://mangaplus.shueisha.co.jp/viewer/1028283",
-        },
-    },
-    {
-        "name": "kmanga",
-        "urls": {
-            "home": "https://kmanga.kodansha.com/",
-            # "novel" was not accessible in a browser; this is a guess built from the chapter URL (title id 10718)
-            "novel": "https://kmanga.kodansha.com/title/10718",
-            "chapter": "https://kmanga.kodansha.com/title/10718/episode/369631",
-        },
-    },
-    {
         "name": "tappytoon",
         "urls": {
             "home": "https://www.tappytoon.com/en/comics/daily/thu",
             "novel": "https://www.tappytoon.com/en/book/my-life-as-an-internet-novel",
             "chapter": "https://www.tappytoon.com/en/chapters/716814453?",
+            # to-check: the other weekday pages (thu is "home" above)
+            "day_mon": "https://www.tappytoon.com/en/comics/daily/mon",
+            "day_tue": "https://www.tappytoon.com/en/comics/daily/tue",
+            "day_wed": "https://www.tappytoon.com/en/comics/daily/wed",
+            "day_fri": "https://www.tappytoon.com/en/comics/daily/fri",
+            "day_sat": "https://www.tappytoon.com/en/comics/daily/sat",
+            "day_sun": "https://www.tappytoon.com/en/comics/daily/sun",
         },
+    },
+    # ---- to-check: sibling domain of manhuaplus -----------------------------
+    {
+        "name": "manhuaplus_org",
+        "urls": {"home": "https://manhuaplus.org/home"},
+    },
+    # ---- not chosen / deferred: skipped unless --include-deferred -----------
+    {"name": "mangadex", "deferred": True, "urls": {"home": "https://mangadex.org/"}},
+    {
+        "name": "mangafire",
+        "deferred": True,
+        "urls": {
+            "home": "https://mangafire.to/",
+            "novel": "https://mangafire.to/title/097v7-the-misfit-of-the-martial-world",
+        },
+    },
+    {
+        "name": "mangaplus",
+        "deferred": True,
+        "urls": {
+            "home": "https://mangaplus.shueisha.co.jp/updates",
+            "novel": "https://mangaplus.shueisha.co.jp/titles/100686",
+        },
+    },
+    {
+        "name": "manhuaplus_com",
+        "deferred": True,
+        "urls": {
+            "home": "https://manhuaplus.com/",
+            "novel": "https://manhuaplus.com/manga/i-am-the-fated-villain/",
+        },
+    },
+    {
+        "name": "comix_st",
+        "deferred": True,
+        "urls": {"home": "https://comix.st/", "novel": "https://comix.st/title/emrmx-lookism"},
+    },
+    {
+        "name": "comix_ws",
+        "deferred": True,
+        "urls": {"home": "https://comix.ws/", "novel": "https://comix.ws/title/emrmx-lookism"},
     },
 ]
 
