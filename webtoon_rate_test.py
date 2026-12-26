@@ -12,8 +12,8 @@ import requests
 
 # Add more series here if wanted (full feed URL: /rss? instead of /list?)
 FEEDS = {
-    "doom-breaker": "https://www.webtoons.com/en/action/doom-breaker/rss?title_no=3197",
-    "eleceed": "https://www.webtoons.com/en/action/eleceed/rss?title_no=1571",
+    "i-killed-the-main-player": "https://www.webtoons.com/en/fantasy/i-killed-the-main-player/rss?title_no=6856",
+    "the-sword-eating-swordmaster": "https://www.webtoons.com/en/action/the-sword-eating-swordmaster/rss?title_no=9841",
 }
 
 TOTAL_REQUESTS = 100        # per run, shared across the feeds in turn
