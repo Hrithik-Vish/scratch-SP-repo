@@ -12,8 +12,8 @@ import requests
 
 # Add more series here if wanted (full feed URL: /rss? instead of /list?)
 FEEDS = {
-    "i-killed-the-main-player": "https://www.webtoons.com/en/fantasy/i-killed-the-main-player/rss?title_no=6856",
-    "the-sword-eating-swordmaster": "https://www.webtoons.com/en/action/the-sword-eating-swordmaster/rss?title_no=9841",
+    "lookism": "https://www.webtoons.com/en/drama/lookism/rss?title_no=1049",
+    "a-druids-healing-days": "https://www.webtoons.com/en/fantasy/a-druids-healing-days/rss?title_no=11016",
 }
 
 TOTAL_REQUESTS = 100        # per run, shared across the feeds in turn
