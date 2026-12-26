@@ -1,0 +1,40 @@
+name: webtoon-rate-test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to commit the results file
+
+concurrency:
+  group: webtoon-rate-test
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Run test
+        run: python webtoon_rate_test.py
+        env:
+          PYTHONUNBUFFERED: "1"
+          RUN_ID: "run-${{ github.run_number }}"
+
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add webtoon_rate_results.csv
+          git commit -m "rate test results, run ${{ github.run_number }}"
+          git pull --rebase
+          git push
